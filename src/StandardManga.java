@@ -22,9 +22,6 @@ public class StandardManga extends MangaProduct {
         System.out.println("[ STANDARD MANGA ]");
         System.out.println("Titel: " + getName() + " - Volym: " + getVolumeNumber());
         System.out.println("Antal sidor: " + getPageCount());
-        System.out.println("Inköpskostnad: " + getPurchasePrice() + " kr");
-        System.out.println("Förväntat säljpris: " + getSellingPrice() + " kr");
-        System.out.println("potentiell vinst: " +
-                (getSellingPrice() - getPurchasePrice() + " kr") );
+        displayPriceDetails();
     }
 }

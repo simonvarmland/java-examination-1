@@ -21,11 +21,7 @@ public class DeluxeManga extends MangaProduct{
         System.out.println("-[ DELUXE MANGA ]-");
         System.out.println("Titel: " + getName() + " - Utgåva: " + getEditionNumber());
         System.out.println("Inkluderar volymerna: " + getIncludedVolumes());
-        System.out.println("Inköpskostnad: " + getPurchasePrice() + " kr");
-        System.out.println("Förväntat säljpris: " + getSellingPrice() + " kr");
-        System.out.println("potentiell vinst: " +
-                (getSellingPrice() - getPurchasePrice() + " kr") );
-
+        displayPriceDetails();
     }
 
 }

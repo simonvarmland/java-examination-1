@@ -21,6 +21,16 @@ public abstract class MangaProduct {
         return sellingPrice;
     }
 
+    public int calculateProfit() {
+        return sellingPrice - purchasePrice;
+    }
+
+    protected void displayPriceDetails() {
+        System.out.println("Inköpskostnad: " + purchasePrice + " kr");
+        System.out.println("Förväntat säljpris: " + sellingPrice + " kr");
+        System.out.println("potentiell vinst: " + calculateProfit() + " kr");
+    }
+
     public abstract void displayDetails();
 
 
