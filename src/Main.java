@@ -17,10 +17,9 @@ public class Main {
         System.out.println("\n[ PRODUKTÖVERSIKT ]\n");
         System.out.println("Antal skapade produkter: " + MangaProduct.getProductCount() + "\n");
 
-        witchHatAtelier1.displayDetails();
-        System.out.println();
-        witchHatAtelier2.displayDetails();
-        berserk1.displayDetails();
+        showProduct(witchHatAtelier1);
+        showProduct(witchHatAtelier2);
+        showProduct(berserk1);
 
         System.out.println("\n[ PRISVALIDERING ]");
 
@@ -29,5 +28,9 @@ public class Main {
         berserk1.setSellingPrice(520);
         berserk1.setSellingPrice(-50);
         berserk1.setSellingPrice(0);
+    }
+
+    public static void showProduct(MangaProduct mangaProduct) {
+        mangaProduct.displayDetails();
     }
 }

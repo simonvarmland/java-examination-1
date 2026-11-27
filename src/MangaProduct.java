@@ -47,7 +47,8 @@ public abstract class MangaProduct {
     protected void displayPriceDetails() {
         System.out.println("Inköpskostnad: " + purchasePrice + " kr");
         System.out.println("Förväntat säljpris: " + sellingPrice + " kr");
-        System.out.println("potentiell vinst: " + calculateProfit() + " kr");
+        System.out.println("Potentiell vinst: " + calculateProfit() + " kr");
+        System.out.println();
     }
 
     public abstract void displayDetails();
