@@ -28,9 +28,31 @@ public class Main {
         berserk1.setSellingPrice(520);
         berserk1.setSellingPrice(-50);
         berserk1.setSellingPrice(0);
+
+        System.out.println("\n[ Simulerad budgivning ]\n");
+        simulateOffers(berserk1);
     }
 
     public static void showProduct(MangaProduct mangaProduct) {
         mangaProduct.displayDetails();
+    }
+
+
+
+    public static void simulateOffers(MangaProduct mangaProduct) {
+        for (int discount = 30; discount >= 0; discount = discount - 10) {
+            int discountAmount = (mangaProduct.getSellingPrice() * discount) / 100;
+            int offerPrice = mangaProduct.getSellingPrice() - discountAmount;
+            int profit = offerPrice - mangaProduct.getPurchasePrice();
+
+            if (discount == 0) {
+                System.out.println("[ Köparen accepterar annonspriset: " + offerPrice + " kr ]");
+                System.out.println("Vinst: " + profit + " kr\n");
+            } else {
+                System.out.println("[ Köparen erbjuder " + offerPrice + " kr ]");
+                System.out.println("(Rabatt: " + discount + " %)");
+                System.out.println("Potentiell vinst: " + profit + " kr\n");
+            }
+        }
     }
 }

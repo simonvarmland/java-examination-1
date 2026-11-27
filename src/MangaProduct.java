@@ -52,6 +52,4 @@ public abstract class MangaProduct {
     }
 
     public abstract void displayDetails();
-
-
 }
