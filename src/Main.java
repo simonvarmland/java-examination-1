@@ -1,14 +1,16 @@
 public class Main {
     static void main(String[] args) {
 
-        StandardManga Wha1 = new StandardManga
+        StandardManga witchHatAtelier1 = new StandardManga
                 ("Witch Hat Atelier", 60, 100, 1, 208);
-        StandardManga Wha2 = new StandardManga
+        StandardManga witchHatAtelier2 = new StandardManga
                 ("Witch Hat Atelier", 55, 100, 2, 192);
+        DeluxeManga berserk1 = new DeluxeManga
+                ("Berserk", 250, 425, 1, "1-3");
 
-        Wha1.displayDetails();
+        witchHatAtelier1.displayDetails();
         System.out.println();
-        Wha2.displayDetails();
-
+        witchHatAtelier2.displayDetails();
+        berserk1.displayDetails();
     }
 }
