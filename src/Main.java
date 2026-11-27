@@ -12,5 +12,13 @@ public class Main {
         System.out.println();
         witchHatAtelier2.displayDetails();
         berserk1.displayDetails();
+
+        System.out.println("\n[ PRISVALIDERING ]");
+
+        berserk1.setSellingPrice(500);
+        berserk1.setSellingPrice(500);
+        berserk1.setSellingPrice(520);
+        berserk1.setSellingPrice(-50);
+        berserk1.setSellingPrice(0);
     }
 }
