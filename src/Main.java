@@ -8,6 +8,15 @@ public class Main {
         DeluxeManga berserk1 = new DeluxeManga
                 ("Berserk", 250, 425, 1, "1-3");
 
+
+
+        System.out.println("════════════════════════════════════════");
+        System.out.println("             M A N G A F L I P");
+        System.out.println("          Manga Resale Portfolio");
+        System.out.println("════════════════════════════════════════");
+        System.out.println("\n[ PRODUKTÖVERSIKT ]\n");
+        System.out.println("Antal skapade produkter: " + MangaProduct.getProductCount() + "\n");
+
         witchHatAtelier1.displayDetails();
         System.out.println();
         witchHatAtelier2.displayDetails();

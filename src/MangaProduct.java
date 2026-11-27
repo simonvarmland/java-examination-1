@@ -2,11 +2,13 @@ public abstract class MangaProduct {
     private final String name;
     private final int purchasePrice;
     private int sellingPrice;
+    private static int productCount = 0;
 
     MangaProduct(String name, int purchasePrice, int sellingPrice) {
         this.name = name;
         this.purchasePrice = purchasePrice;
         this.sellingPrice = sellingPrice;
+        productCount++;
     }
 
     public String getName() {
@@ -19,6 +21,10 @@ public abstract class MangaProduct {
 
     public int getSellingPrice() {
         return sellingPrice;
+    }
+
+    public static int getProductCount() {
+        return productCount;
     }
 
     public void setSellingPrice(int newPrice) {
