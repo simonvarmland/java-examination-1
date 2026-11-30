@@ -2,11 +2,11 @@ public class Main {
     static void main(String[] args) {
 
         StandardManga witchHatAtelier1 = new StandardManga
-                ("Witch Hat Atelier", 60, 100, 1, 208);
+                ("Witch Hat Atelier Vol. 1", 60, 100, 1, 208);
         StandardManga witchHatAtelier2 = new StandardManga
-                ("Witch Hat Atelier", 55, 100, 2, 192);
+                ("Witch Hat Atelier Vol. 2", 55, 100, 2, 192);
         DeluxeManga berserk1 = new DeluxeManga
-                ("Berserk", 250, 425, 1, "1-3");
+                ("Berserk Deluxe Vol. 1", 250, 425, 1, "1-3");
         MangaBoxSet akira35thAnniversaryBoxSet = new MangaBoxSet
                 ("AKIRA 35th Anniversary Box Set", 950, 1200, 6);
 
@@ -15,7 +15,8 @@ public class Main {
         System.out.println("             M A N G A F L I P");
         System.out.println("          Manga Resale Portfolio");
         System.out.println("════════════════════════════════════════");
-        System.out.println("\n[ PRODUKTÖVERSIKT ]\n");
+        System.out.println("\n01 / PRODUKTÖVERSIKT");
+        System.out.println("────────────────────────────────────────────");
         System.out.println("Antal skapade produkter: " + MangaProduct.getProductCount() + "\n");
 
         showProduct(witchHatAtelier1);
@@ -23,7 +24,8 @@ public class Main {
         showProduct(berserk1);
         showProduct(akira35thAnniversaryBoxSet);
 
-        System.out.println("\n[ PRISVALIDERING ]");
+        System.out.println("\n02 / PRISVALIDERING");
+        System.out.println("────────────────────────────────────────────");
 
         berserk1.setSellingPrice(500);
         berserk1.setSellingPrice(500);
@@ -31,9 +33,14 @@ public class Main {
         berserk1.setSellingPrice(-50);
         berserk1.setSellingPrice(0);
 
-        System.out.println("\n[ Simulerad budgivning ]\n");
+        System.out.println("\n03 / SIMULERAD PRISFÖRHANDLING");
+        System.out.println("────────────────────────────────────────────");
 
         simulateOffers(berserk1);
+
+        System.out.println("════════════════════════════════════════════");
+        System.out.println("              SIMULERING AVSLUTAD");
+        System.out.println("════════════════════════════════════════════");
     }
 
     public static void showProduct(MangaProduct mangaProduct) {
@@ -41,18 +48,24 @@ public class Main {
     }
 
     public static void simulateOffers(MangaProduct mangaProduct) {
+        System.out.println("Produkt: " + mangaProduct.getName());
+        System.out.println("Annonspris: " + mangaProduct.getSellingPrice() + " kr");
+        System.out.println("Inköpskostnad: " + mangaProduct.getPurchasePrice() + " kr\n");
+
         for (int discount = 30; discount >= 0; discount = discount - 10) {
             int discountAmount = (mangaProduct.getSellingPrice() * discount) / 100;
             int offerPrice = mangaProduct.getSellingPrice() - discountAmount;
             int profit = offerPrice - mangaProduct.getPurchasePrice();
 
             if (discount == 0) {
-                System.out.println("[ Köparen accepterar annonspriset: " + offerPrice + " kr ]");
+                System.out.println("────────────────────────────────────────────");
+                System.out.println("[ ÖVERENSKOMMELSE ]\n");
+                System.out.println("Köparen accepterar annonspriset: " + offerPrice + " kr");
                 System.out.println("Vinst: " + profit + " kr\n");
             } else {
-                System.out.println("[ Köparen erbjuder " + offerPrice + " kr ]");
-                System.out.println("(Rabatt: " + discount + " %)");
-                System.out.println("Potentiell vinst: " + profit + " kr\n");
+                System.out.println("  Köparen erbjuder: " + offerPrice + " kr");
+                System.out.println("  Rabatt: " + discount + " %");
+                System.out.println("  Potentiell vinst: " + profit + " kr\n");
             }
         }
     }
