@@ -7,7 +7,8 @@ public class Main {
                 ("Witch Hat Atelier", 55, 100, 2, 192);
         DeluxeManga berserk1 = new DeluxeManga
                 ("Berserk", 250, 425, 1, "1-3");
-
+        MangaBoxSet akira35thAnniversaryBoxSet = new MangaBoxSet
+                ("AKIRA 35th Anniversary Box Set", 950, 1200, 6);
 
 
         System.out.println("════════════════════════════════════════");
@@ -20,6 +21,7 @@ public class Main {
         showProduct(witchHatAtelier1);
         showProduct(witchHatAtelier2);
         showProduct(berserk1);
+        showProduct(akira35thAnniversaryBoxSet);
 
         System.out.println("\n[ PRISVALIDERING ]");
 
@@ -30,14 +32,13 @@ public class Main {
         berserk1.setSellingPrice(0);
 
         System.out.println("\n[ Simulerad budgivning ]\n");
+
         simulateOffers(berserk1);
     }
 
     public static void showProduct(MangaProduct mangaProduct) {
         mangaProduct.displayDetails();
     }
-
-
 
     public static void simulateOffers(MangaProduct mangaProduct) {
         for (int discount = 30; discount >= 0; discount = discount - 10) {
