@@ -33,7 +33,7 @@ public class Main {
         berserk1.setSellingPrice(-50);
         berserk1.setSellingPrice(0);
 
-        System.out.println("\n03 / SIMULERAD PRISFÖRHANDLING");
+        System.out.println("\n03 / BUDSIMULERING");
         System.out.println("────────────────────────────────────────────");
 
         simulateOffers(berserk1);
@@ -52,10 +52,13 @@ public class Main {
         System.out.println("Annonspris: " + mangaProduct.getSellingPrice() + " kr");
         System.out.println("Inköpskostnad: " + mangaProduct.getPurchasePrice() + " kr\n");
 
+        int sellingPrice = mangaProduct.getSellingPrice();
+        int purchasePrice = mangaProduct.getPurchasePrice();
+
         for (int discount = 30; discount >= 0; discount = discount - 10) {
-            int discountAmount = (mangaProduct.getSellingPrice() * discount) / 100;
-            int offerPrice = mangaProduct.getSellingPrice() - discountAmount;
-            int profit = offerPrice - mangaProduct.getPurchasePrice();
+            int discountAmount = (sellingPrice * discount) / 100;
+            int offerPrice = sellingPrice - discountAmount;
+            int profit = offerPrice - purchasePrice;
 
             if (discount == 0) {
                 System.out.println("────────────────────────────────────────────");

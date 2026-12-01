@@ -2,7 +2,6 @@ public class StandardManga extends MangaProduct {
     private final int volumeNumber;
     private final int pageCount;
 
-
     StandardManga(String name, int purchasePrice, int sellingPrice, int volumeNumber, int pageCount) {
         super(name, purchasePrice, sellingPrice);
         this.volumeNumber = volumeNumber;

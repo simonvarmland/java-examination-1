@@ -1,5 +1,4 @@
 public class MangaBoxSet extends MangaProduct{
-
     private final int bookCount;
 
     MangaBoxSet(String name, int purchasePrice, int sellingPrice, int bookCount) {
